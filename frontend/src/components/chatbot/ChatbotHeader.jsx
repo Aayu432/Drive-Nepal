@@ -1,11 +1,10 @@
 import Icon from "../ui/Icon";
 import { assistant } from "../../features/chatbot/data";
-import { siteConfig } from "../../app/config/site";
 
 /**
- * Assistant identity bar: brand monogram, name, availability and the supporting
- * line. Availability is stated as assistant availability only — the widget does
- * not claim a human agent is online.
+ * Assistant identity bar: assistant portrait, name, availability and the
+ * supporting line. Availability is stated as assistant availability only — the
+ * widget does not claim a human agent is online.
  * @param {object} props
  * @param {string} props.titleId
  * @param {boolean} props.canReset
@@ -15,8 +14,12 @@ import { siteConfig } from "../../app/config/site";
 export default function ChatbotHeader({ titleId, canReset, onReset, onClose }) {
   return (
     <header className="flex items-start gap-gutter-sm bg-primary-950 px-gutter-md pt-[calc(1rem+env(safe-area-inset-top))] pb-gutter-md text-on-primary sm:pt-gutter-md">
-      <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white/10 ring-1 ring-white/20">
-        <img src={siteConfig.brand.logo} alt="" className="h-7 w-7 rounded" />
+      <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-900 ring-2 ring-accent/70">
+        <img
+          src={assistant.avatar}
+          alt=""
+          className="h-full w-full scale-[1.45] object-cover object-center"
+        />
       </span>
 
       <div className="min-w-0 flex-1">

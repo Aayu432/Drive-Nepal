@@ -3,7 +3,6 @@ import Icon from "../ui/Icon";
 import Button from "../ui/Button";
 import ChatbotHeader from "./ChatbotHeader";
 import ChatMessageList from "./ChatMessageList";
-import SuggestedQuestions from "./SuggestedQuestions";
 import ChatInput from "./ChatInput";
 import { DEVELOPMENT_NOTICE, FALLBACK_REPLIES } from "../../features/chatbot/data";
 
@@ -79,15 +78,14 @@ export default function ChatbotPanel({
         </div>
       )}
 
-      <ChatMessageList messages={messages} busy={busy} onRetry={onRetry} />
-
-      {!busy && (
-        <SuggestedQuestions
-          questions={suggestions}
-          onSelect={onSuggestion}
-          disabled={composerDisabled}
-        />
-      )}
+      <ChatMessageList
+        messages={messages}
+        busy={busy}
+        onRetry={onRetry}
+        suggestions={suggestions}
+        onSuggestion={onSuggestion}
+        suggestionsDisabled={composerDisabled}
+      />
 
       {offline && (
         <div role="status" aria-live="polite" className="border-t border-border px-gutter-md pt-gutter-md">

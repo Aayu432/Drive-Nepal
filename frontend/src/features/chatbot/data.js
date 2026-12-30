@@ -6,12 +6,21 @@
  * never invents prices, availability, policies or contact details.
  */
 
+import assistantAvatarUrl from "../../assets/assistant-support.jpg";
+
 /** Assistant identity shown in the panel header. */
 export const assistant = {
   name: "DriveNP Assistant",
   status: "Online",
   availability: "Available",
   supporting: "Your vehicle rental assistant",
+  /**
+   * Illustrated support-agent portrait used as the assistant's identity mark on
+   * the launcher, the panel header and each assistant message. Decorative only —
+   * it is not a claim that a human agent is online, so it is rendered with an
+   * empty alt and the surrounding text carries the meaning.
+   */
+  avatar: assistantAvatarUrl,
 };
 
 /** First message shown when the panel opens. Wording is fixed by the brief. */

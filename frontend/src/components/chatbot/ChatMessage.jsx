@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { cn } from "../../lib/cn";
 import Icon from "../ui/Icon";
-import { siteConfig } from "../../app/config/site";
+import { assistant } from "../../features/chatbot/data";
 import { formatMessageTime, parseMessageContent, splitParagraphs } from "../../features/chatbot/utils";
 import VehicleRecommendationCard from "./VehicleRecommendationCard";
 
@@ -47,14 +47,18 @@ export default function ChatMessage({ message, onRetry }) {
           <span
             aria-hidden="true"
             className={cn(
-              "mb-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full",
-              isError ? "bg-danger-container" : "bg-primary-950",
+              "mb-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full",
+              isError ? "bg-danger-container" : "bg-primary-950 ring-1 ring-border",
             )}
           >
             {isError ? (
               <Icon name="error" className="text-[13px] text-danger" />
             ) : (
-              <img src={siteConfig.brand.logo} alt="" className="h-4 w-4 rounded-full" />
+              <img
+                src={assistant.avatar}
+                alt=""
+                className="h-full w-full scale-[1.45] object-cover object-center"
+              />
             )}
           </span>
         )}
