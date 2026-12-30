@@ -1,8 +1,9 @@
 import Container from "../../components/ui/Container";
 import SectionHeading from "../../components/ui/SectionHeading";
 import Card from "../../components/ui/Card";
+import Button from "../../components/ui/Button";
 import Reveal from "../../components/ui/Reveal";
-import { howItWorks } from "./data";
+import { howItWorks, howItWorksCta } from "./data";
 
 export default function HowItWorksSection() {
   return (
@@ -26,6 +27,27 @@ export default function HowItWorksSection() {
             </Reveal>
           ))}
         </ol>
+
+        <div className="mt-gutter-xl flex flex-col sm:flex-row sm:items-center sm:justify-center gap-gutter-md">
+          <Button
+            variant="accent"
+            size="lg"
+            icon="event_available"
+            to={howItWorksCta.primaryHref}
+            className="w-full sm:w-auto"
+          >
+            {howItWorksCta.primaryLabel}
+          </Button>
+          <Button
+            variant="secondary"
+            size="lg"
+            icon="help"
+            to={howItWorksCta.secondaryHref}
+            className="w-full sm:w-auto"
+          >
+            {howItWorksCta.secondaryLabel}
+          </Button>
+        </div>
       </Container>
     </section>
   );

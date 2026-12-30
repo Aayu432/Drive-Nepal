@@ -1,5 +1,9 @@
 import { buildImage } from "../../lib/images";
 
+/** Shared prompt fragments so every catalogue image stays visually consistent. */
+const STUDIO = "clean neutral light grey studio background";
+const CATALOG = "professional automotive catalog photograph of";
+
 /**
  * Published fleet data used by the discovery page, the detail page and the
  * homepage preview.
@@ -10,6 +14,9 @@ import { buildImage } from "../../lib/images";
  *
  * `category` values map to the discovery-page filter groups (see `filters.js`):
  * "Hatchback" | "Sedan" | "SUV" | "MPV".
+ *
+ * `gallery` holds the supporting shots shown after `image` on the detail page.
+ * Every image carries a `label` so the gallery can caption what is on screen.
  */
 export const vehicles = [
   {
@@ -21,13 +28,31 @@ export const vehicles = [
     fuel: "Petrol",
     seats: 5,
     status: "published",
+    description:
+      "A compact hatchback sized for city traffic and short trips around the Kathmandu Valley. The manual petrol drivetrain keeps running costs low and the short body makes tight parking straightforward.",
     image: {
+      label: "Front three-quarter view",
       src: buildImage(
-        "professional automotive catalog photograph of a compact silver city hatchback car, three quarter front view, clean neutral light grey studio background",
-        "landscape_16_9",
+        `${CATALOG} a compact silver city hatchback car, three quarter front view, ${STUDIO}`,
       ),
-      alt: "Compact silver city hatchback prepared for rental",
+      alt: "Silver compact city hatchback photographed from the front three-quarter angle",
     },
+    gallery: [
+      {
+        label: "Cabin and dashboard",
+        src: buildImage(
+          `${CATALOG} the clean cabin and dashboard of a compact city hatchback, driver viewpoint, ${STUDIO}`,
+        ),
+        alt: "Interior cabin and dashboard of the compact city hatchback",
+      },
+      {
+        label: "Rear three-quarter view",
+        src: buildImage(
+          `${CATALOG} the rear three quarter of a compact silver city hatchback car, ${STUDIO}`,
+        ),
+        alt: "Rear three-quarter view of the compact city hatchback",
+      },
+    ],
   },
   {
     id: "executive-sedan",
@@ -38,13 +63,31 @@ export const vehicles = [
     fuel: "Petrol",
     seats: 5,
     status: "published",
+    description:
+      "A quiet automatic sedan suited to business travel and airport transfers. Seating for five with a luggage-friendly boot and a comfortable ride for highway journeys.",
     image: {
+      label: "Front three-quarter view",
       src: buildImage(
-        "professional automotive catalog photograph of a dark grey executive touring sedan, three quarter front view, clean neutral light grey studio background",
-        "landscape_16_9",
+        `${CATALOG} a dark grey executive touring sedan, three quarter front view, ${STUDIO}`,
       ),
-      alt: "Executive touring sedan prepared for rental",
+      alt: "Dark grey executive sedan photographed from the front three-quarter angle",
     },
+    gallery: [
+      {
+        label: "Cabin and dashboard",
+        src: buildImage(
+          `${CATALOG} the leather cabin and dashboard of an executive touring sedan, driver viewpoint, ${STUDIO}`,
+        ),
+        alt: "Interior cabin and dashboard of the executive sedan",
+      },
+      {
+        label: "Rear three-quarter view",
+        src: buildImage(
+          `${CATALOG} the rear three quarter of a dark grey executive touring sedan, ${STUDIO}`,
+        ),
+        alt: "Rear three-quarter view of the executive sedan",
+      },
+    ],
   },
   {
     id: "highland-suv",
@@ -55,13 +98,31 @@ export const vehicles = [
     fuel: "Diesel",
     seats: 7,
     status: "published",
+    description:
+      "A high-clearance 4WD SUV built for highway drives and hill routes. Seven seats and a diesel engine give it the range and torque needed for longer journeys outside the valley.",
     image: {
+      label: "Front three-quarter view",
       src: buildImage(
-        "professional automotive catalog photograph of a rugged white 4WD expedition SUV, three quarter front view, clean neutral light grey studio background",
-        "landscape_16_9",
+        `${CATALOG} a rugged white 4WD expedition SUV, three quarter front view, ${STUDIO}`,
       ),
-      alt: "Highland 4WD SUV prepared for rental",
+      alt: "White 4WD expedition SUV photographed from the front three-quarter angle",
     },
+    gallery: [
+      {
+        label: "Cabin and dashboard",
+        src: buildImage(
+          `${CATALOG} the spacious cabin and dashboard of a seven seat 4WD SUV, driver viewpoint, ${STUDIO}`,
+        ),
+        alt: "Interior cabin and dashboard of the seven seat 4WD SUV",
+      },
+      {
+        label: "Rear three-quarter view",
+        src: buildImage(
+          `${CATALOG} the rear three quarter of a rugged white 4WD expedition SUV, ${STUDIO}`,
+        ),
+        alt: "Rear three-quarter view of the 4WD SUV",
+      },
+    ],
   },
   {
     id: "urban-crossover",
@@ -72,13 +133,31 @@ export const vehicles = [
     fuel: "Petrol",
     seats: 5,
     status: "published",
+    description:
+      "A mid-size crossover that balances city comfort with the ground clearance needed for rougher roads. Automatic transmission and seating for five keep daily driving relaxed.",
     image: {
+      label: "Front three-quarter view",
       src: buildImage(
-        "professional automotive catalog photograph of a modern blue urban crossover SUV, three quarter front view, clean neutral light grey studio background",
-        "landscape_16_9",
+        `${CATALOG} a modern blue urban crossover SUV, three quarter front view, ${STUDIO}`,
       ),
-      alt: "Urban crossover SUV prepared for rental",
+      alt: "Blue urban crossover SUV photographed from the front three-quarter angle",
     },
+    gallery: [
+      {
+        label: "Cabin and dashboard",
+        src: buildImage(
+          `${CATALOG} the modern cabin and dashboard of an urban crossover SUV, driver viewpoint, ${STUDIO}`,
+        ),
+        alt: "Interior cabin and dashboard of the urban crossover SUV",
+      },
+      {
+        label: "Rear three-quarter view",
+        src: buildImage(
+          `${CATALOG} the rear three quarter of a modern blue urban crossover SUV, ${STUDIO}`,
+        ),
+        alt: "Rear three-quarter view of the urban crossover SUV",
+      },
+    ],
   },
   {
     id: "valley-family-mpv",
@@ -89,13 +168,31 @@ export const vehicles = [
     fuel: "Diesel",
     seats: 7,
     status: "published",
+    description:
+      "A seven-seat MPV with flexible cabin space for families and group travel. The diesel engine keeps long-distance running costs predictable on valley and highway routes.",
     image: {
+      label: "Front three-quarter view",
       src: buildImage(
-        "professional automotive catalog photograph of a silver seven seat family MPV minivan, three quarter front view, clean neutral light grey studio background",
-        "landscape_16_9",
+        `${CATALOG} a silver seven seat family MPV minivan, three quarter front view, ${STUDIO}`,
       ),
-      alt: "Valley family MPV prepared for rental",
+      alt: "Silver seven seat MPV photographed from the front three-quarter angle",
     },
+    gallery: [
+      {
+        label: "Cabin and seating",
+        src: buildImage(
+          `${CATALOG} the flexible three row seating cabin of a seven seat family MPV, ${STUDIO}`,
+        ),
+        alt: "Three-row seating cabin of the seven seat family MPV",
+      },
+      {
+        label: "Rear three-quarter view",
+        src: buildImage(
+          `${CATALOG} the rear three quarter of a silver seven seat family MPV minivan, ${STUDIO}`,
+        ),
+        alt: "Rear three-quarter view of the seven seat MPV",
+      },
+    ],
   },
   {
     id: "eco-electric-suv",
@@ -106,13 +203,31 @@ export const vehicles = [
     fuel: "Electric",
     seats: 5,
     status: "published",
+    description:
+      "A fully electric SUV with automatic transmission and no tailpipe emissions. Best suited to daily city driving and shorter regional trips within range of charging points.",
     image: {
+      label: "Front three-quarter view",
       src: buildImage(
-        "professional automotive catalog photograph of a white electric SUV with closed grille, three quarter front view, clean neutral light grey studio background",
-        "landscape_16_9",
+        `${CATALOG} a white electric SUV with closed grille, three quarter front view, ${STUDIO}`,
       ),
-      alt: "Eco electric SUV prepared for rental",
+      alt: "White electric SUV photographed from the front three-quarter angle",
     },
+    gallery: [
+      {
+        label: "Cabin and dashboard",
+        src: buildImage(
+          `${CATALOG} the minimal cabin and dashboard of an electric SUV with a digital display, driver viewpoint, ${STUDIO}`,
+        ),
+        alt: "Interior cabin and dashboard of the electric SUV",
+      },
+      {
+        label: "Charging port",
+        src: buildImage(
+          `${CATALOG} the charging port of a white electric SUV with the flap open, ${STUDIO}`,
+        ),
+        alt: "Charging port of the electric SUV",
+      },
+    ],
   },
 ];
 

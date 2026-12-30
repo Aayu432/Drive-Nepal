@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Container from "../../components/ui/Container";
 import SectionHeading from "../../components/ui/SectionHeading";
 import Card from "../../components/ui/Card";
+import Icon from "../../components/ui/Icon";
 import Reveal from "../../components/ui/Reveal";
 import { useCases } from "./data";
 
@@ -34,6 +35,13 @@ export default function UseCasesSection() {
                 <div className="p-gutter-lg flex flex-col gap-gutter-xs">
                   <h3 className="font-title text-title-md text-on-surface">{useCase.title}</h3>
                   <p className="text-body-sm text-on-surface-variant">{useCase.description}</p>
+                  <span className="inline-flex items-center gap-gutter-xs text-label-lg text-accent mt-gutter-xs">
+                    {useCase.cta}
+                    <Icon
+                      name="arrow_forward"
+                      className="text-body-lg transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+                    />
+                  </span>
                 </div>
               </Card>
             </Reveal>

@@ -57,9 +57,10 @@ export default function VehiclesPage() {
   const currentPage = Number.isFinite(pageParam) && pageParam > 0 ? Math.min(pageParam, totalPages) : 1;
   const pageItems = results.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const hasActiveFilters = selected
-    ? Object.values(selected).some((ids) => ids.length > 0)
-    : false;
+  const activeFilterCount = selected
+    ? Object.values(selected).reduce((count, ids) => count + ids.length, 0)
+    : 0;
+  const hasActiveFilters = activeFilterCount > 0;
 
   // Escape closes the mobile drawer and the page scroll is locked while it is open.
   useEffect(() => {
@@ -190,6 +191,16 @@ export default function VehiclesPage() {
                 <p role="status" className="text-body-md text-on-surface">
                   {results.length} {results.length === 1 ? "vehicle" : "vehicles"} available
                 </p>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-gutter-xs rounded-sm border border-border bg-surface px-3 py-1.5 text-label-md text-on-surface-variant cursor-pointer transition-colors duration-150 ease-state-change hover:border-accent hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <Icon name="close" className="text-body-md" />
+                    Clear {activeFilterCount} {activeFilterCount === 1 ? "filter" : "filters"}
+                  </button>
+                )}
               </div>
 
               <label className="inline-flex items-center gap-gutter-sm text-body-sm text-on-surface-variant">
@@ -222,7 +233,7 @@ export default function VehiclesPage() {
               <div className="mt-gutter-lg">
                 <FleetEmptyState>
                   <Button variant="secondary" onClick={() => setFleetState("ready")}>
-                    Show published fleet
+                    Show Published Fleet
                   </Button>
                 </FleetEmptyState>
               </div>
@@ -248,13 +259,9 @@ export default function VehiclesPage() {
                       Try removing a filter or adjusting your dates to view the full DriveNP fleet.
                     </p>
                     {hasActiveFilters && (
-                      <button
-                        type="button"
-                        onClick={resetFilters}
-                        className="text-label-lg text-accent hover:text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-2 py-1"
-                      >
-                        Reset all filters
-                      </button>
+                      <Button variant="secondary" onClick={resetFilters}>
+                        Show All Vehicles
+                      </Button>
                     )}
                   </div>
                 )}

@@ -76,12 +76,20 @@ export const howItWorks = [
   },
 ];
 
+export const howItWorksCta = {
+  primaryLabel: "Start Your Booking",
+  primaryHref: "/vehicles",
+  secondaryLabel: "Read the FAQ",
+  secondaryHref: "/faq",
+};
+
 export const useCases = [
   {
     id: "city",
     title: "City Travel",
     description: "Agile hatchbacks for urban errands and daily commuting.",
     href: "/vehicles?category=hatchback",
+    cta: "Browse Hatchbacks",
     image: {
       src: buildImage(
         "street photograph of a compact hatchback car driving through a busy Kathmandu city street in Nepal, daylight",
@@ -95,6 +103,7 @@ export const useCases = [
     title: "Family Trips",
     description: "Spacious 7-seater cabins with room for luggage and comfort.",
     href: "/vehicles?seats=7",
+    cta: "Browse 7-Seaters",
     image: {
       src: buildImage(
         "photograph of a spacious seven seater family SUV parked by a lakeside in Pokhara Nepal with mountains in the background",
@@ -108,6 +117,7 @@ export const useCases = [
     title: "Business Travel",
     description: "Quiet, punctual sedans for client visits and corporate schedules.",
     href: "/vehicles?category=sedan",
+    cta: "Browse Sedans",
     image: {
       src: buildImage(
         "photograph of a clean dark executive sedan parked outside a modern glass office building in a business district",
@@ -121,6 +131,7 @@ export const useCases = [
     title: "Exploring Nepal",
     description: "High-clearance 4WD vehicles for weekend and highway routes.",
     href: "/vehicles?category=suv",
+    cta: "Browse 4WD SUVs",
     image: {
       src: buildImage(
         "photograph of a rugged 4WD SUV driving on a winding mountain highway in Nepal with snow capped Himalayan peaks",

@@ -55,7 +55,7 @@ export default function FeaturedVehiclesSection() {
 
         <div className="mt-gutter-xl flex justify-center">
           <Button variant="secondary" size="lg" to="/vehicles" icon="arrow_forward" iconPosition="right" className="w-full sm:w-auto">
-            View All Vehicles
+            Browse All Vehicles
           </Button>
         </div>
       </Container>

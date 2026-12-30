@@ -21,11 +21,23 @@ export default function HeroSection() {
             {heroContent.description}
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-md pt-gutter-sm">
-            <Button variant="accent" size="lg" to="/vehicles" className="w-full sm:w-auto">
-              Explore Vehicles
+            <Button
+              variant="accent"
+              size="lg"
+              icon="search"
+              to="/vehicles"
+              className="w-full sm:w-auto"
+            >
+              Find Your Vehicle
             </Button>
-            <Button variant="secondary" size="lg" to="/#how-it-works" className="w-full sm:w-auto">
-              How It Works
+            <Button
+              variant="secondary"
+              size="lg"
+              icon="play_circle"
+              to="/#how-it-works"
+              className="w-full sm:w-auto"
+            >
+              See How It Works
             </Button>
           </div>
         </Reveal>
