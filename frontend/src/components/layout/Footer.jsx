@@ -25,7 +25,19 @@ export default function Footer() {
     <footer className="bg-primary-950 text-on-primary border-t border-primary-900">
       <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-sm grid grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
         <div className="flex flex-col gap-gutter-sm col-span-2 lg:col-span-4">
-          <span className="font-headline text-headline-md text-on-primary">{brand.name}</span>
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-gutter-sm rounded-sm w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-container"
+          >
+            <img
+              src={brand.logo}
+              alt=""
+              className="h-8 w-8 rounded-md ring-1 ring-white/20 transition-transform duration-300 ease-hero-reveal group-hover:-rotate-6 group-hover:scale-110"
+            />
+            <span className="font-headline text-headline-md text-on-primary transition-colors duration-300 ease-hero-reveal group-hover:text-accent">
+              {brand.name}
+            </span>
+          </Link>
           <p className="text-body-sm text-primary-container max-w-xs">{brand.description}</p>
         </div>
 

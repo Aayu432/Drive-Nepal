@@ -1,3 +1,5 @@
+import logoUrl from "../../assets/logo11.png";
+
 /**
  * Central site configuration: brand voice, primary navigation and footer content.
  * Kept in one place so navigation stays consistent across layouts.
@@ -9,6 +11,7 @@
 export const siteConfig = {
   brand: {
     name: "DriveNP",
+    logo: logoUrl,
     description:
       "Single-operator vehicle rental platform in Nepal. Transparent rates, verified availability, and eSewa checkout.",
   },

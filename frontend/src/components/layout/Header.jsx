@@ -50,12 +50,26 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-18 flex items-center justify-between gap-gutter-lg">
         <Link
           to="/"
-          className="inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="group inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span className="w-8 h-8 rounded bg-surface text-primary-950 lg:bg-primary-950 lg:text-on-primary flex items-center justify-center">
-            <Icon name="directions_car" className="text-title-md" />
+          <span className="logo-float relative inline-flex h-9 w-9 shrink-0 items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-md bg-accent/0 blur-md transition-all duration-300 ease-hero-reveal group-hover:scale-125 group-hover:bg-accent/45"
+            />
+            <img
+              src={brand.logo}
+              alt=""
+              className="relative h-9 w-9 rounded-md ring-1 ring-white/20 shadow-sm transition-transform duration-300 ease-hero-reveal group-hover:-rotate-6 group-hover:scale-110 lg:ring-primary-950/10"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-md"
+            >
+              <span className="absolute inset-y-0 -left-3/4 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 ease-hero-reveal group-hover:left-[130%] group-hover:opacity-100" />
+            </span>
           </span>
-          <span className="font-headline text-headline-md text-on-primary lg:text-primary-950 tracking-tight">
+          <span className="font-headline text-headline-md text-on-primary tracking-tight transition-colors duration-300 ease-hero-reveal group-hover:text-accent lg:text-primary-950">
             {brand.name}
           </span>
         </Link>
