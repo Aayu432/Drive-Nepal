@@ -1,0 +1,70 @@
+import { siteConfig } from "../../app/config/site";
+
+function FooterList({ title, links }) {
+  return (
+    <div className="flex flex-col gap-gutter-sm lg:col-span-2">
+      <h3 className="text-label-lg text-on-primary">{title}</h3>
+      <ul className="flex flex-col gap-gutter-xs text-body-sm text-primary-container">
+        {links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} className="hover:text-on-primary transition-colors duration-150">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function Footer() {
+  const { brand, footer } = siteConfig;
+
+  return (
+    <footer className="bg-primary-950 text-on-primary border-t border-primary-900">
+      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+        <div className="flex flex-col gap-gutter-sm sm:col-span-2 lg:col-span-4">
+          <span className="font-headline text-headline-md text-on-primary">{brand.name}</span>
+          <p className="text-body-sm text-primary-container max-w-xs">{brand.description}</p>
+        </div>
+
+        <FooterList title="Navigation" links={footer.navigation} />
+
+        <div className="flex flex-col gap-gutter-sm lg:col-span-3">
+          <h3 className="text-label-lg text-on-primary">Policies</h3>
+          <ul className="flex flex-col gap-gutter-xs text-body-sm text-primary-container">
+            {footer.policies.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="hover:text-on-primary transition-colors duration-150">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-gutter-sm lg:col-span-3">
+          <h3 className="text-label-lg text-on-primary">Support</h3>
+          <p className="text-body-sm text-primary-container">
+            Questions about a booking? Reach our team through the{" "}
+            <a href="/contact" className="underline hover:text-on-primary">
+              Contact page
+            </a>{" "}
+            or browse the{" "}
+            <a href="/faq" className="underline hover:text-on-primary">
+              FAQ
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-primary-900">
+        <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-xs text-body-sm text-primary-container">
+          <span>© 2026 DriveNP. All rights reserved.</span>
+          <span>Nepal</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,1 +1,229 @@
-@import "tailwindcss"; 
+@import "tailwindcss";
+
+/* ==========================================================================
+   DriveNP — Alpine Mobility Design System
+   Design tokens exposed through Tailwind CSS v4 `@theme` namespaces.
+   Any token declared here becomes a first-class utility (e.g. `bg-primary-950`,
+   `text-body-lg`, `gap-gutter-lg`, `rounded-md`).
+   ========================================================================== */
+@theme {
+  /* ---- Brand & semantic colors ---- */
+  --color-primary-950: #10243a;
+  --color-primary-900: #17324d;
+  --color-primary-700: #245c82;
+  --color-primary: #17324d;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #e9f1ff;
+  --color-on-primary-container: #10243a;
+
+  --color-accent-600: #087e8b;
+  --color-accent-500: #0e98a5;
+  --color-accent: #087e8b;
+  --color-on-accent: #ffffff;
+  --color-accent-container: #cff8ff;
+  --color-on-accent-container: #00363d;
+
+  --color-background: #f7f9fc;
+  --color-on-background: #17212f;
+  --color-surface: #ffffff;
+  --color-on-surface: #17212f;
+  --color-surface-container-low: #f7f9fc;
+  --color-surface-container: #eef1f8;
+  --color-surface-container-high: #e4e8ef;
+
+  --color-text-primary: #17212f;
+  --color-text-secondary: #667085;
+  --color-on-surface-variant: #667085;
+  --color-border: #e4e8ef;
+  --color-outline: #667085;
+  --color-outline-variant: #e4e8ef;
+
+  --color-success: #16834a;
+  --color-on-success: #ffffff;
+  --color-success-container: #ecfdf3;
+  --color-on-success-container: #0f5132;
+
+  --color-warning: #b76a0b;
+  --color-on-warning: #121212;
+  --color-warning-container: #fef6e7;
+  --color-on-warning-container: #6e3e04;
+
+  --color-danger: #c53b3b;
+  --color-on-danger: #ffffff;
+  --color-danger-container: #fef2f2;
+  --color-on-danger-container: #7f1d1d;
+
+  /* ---- Type families ---- */
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-price: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Type scale (size / line-height / letter-spacing / weight) ---- */
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 60px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-xl: 36px;
+  --text-headline-xl--line-height: 44px;
+  --text-headline-xl--letter-spacing: -0.6px;
+  --text-headline-xl--font-weight: 700;
+  --text-headline-xl-mobile: 28px;
+  --text-headline-xl-mobile--line-height: 34px;
+  --text-headline-xl-mobile--letter-spacing: -0.4px;
+  --text-headline-xl-mobile--font-weight: 700;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.4px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-price-lg: 22px;
+  --text-price-lg--line-height: 28px;
+  --text-price-lg--letter-spacing: -0.3px;
+  --text-price-lg--font-weight: 700;
+
+  /* ---- Spacing (4px base scale) ---- */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-lg: 72px;
+  --spacing-page-margin: 24px;
+
+  /* ---- Corner radii ---- */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ---- Motion ---- */
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-hero-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Elevation (floating overlays only) ---- */
+  --shadow-overlay: 0 12px 32px -8px rgb(16 36 58 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Material Symbols icon helper */
+  .material-symbols-outlined,
+  .material-symbols-rounded,
+  .material-symbols-sharp,
+  .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal — meaningful, restrained entrance motion (transform/opacity).
+   Kept in CSS so reduced-motion users get an instant, non-animated state.
+   -------------------------------------------------------------------------- */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 450ms var(--ease-hero-reveal),
+      transform 450ms var(--ease-hero-reveal);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

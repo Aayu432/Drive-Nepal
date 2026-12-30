@@ -1,0 +1,61 @@
+import { cn } from "../../lib/cn";
+
+/**
+ * Labelled text input supporting native date/time types.
+ * Errors are rendered inline and wired to the field via `aria-describedby`.
+ * @param {object} props
+ * @param {string} [props.error] Validation message shown below the field.
+ */
+export default function InputField({
+  id,
+  label,
+  type = "text",
+  value,
+  onChange,
+  placeholder,
+  required = false,
+  min,
+  name,
+  error,
+  className,
+  inputClassName,
+  ...rest
+}) {
+  const errorId = error ? `${id}-error` : undefined;
+
+  return (
+    <div className={cn("flex flex-col gap-gutter-xs w-full", className)}>
+      <label htmlFor={id} className="text-label-md text-on-surface">
+        {label}
+        {required && <span className="text-danger ml-0.5">*</span>}
+      </label>
+      <input
+        id={id}
+        name={name ?? id}
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        required={required}
+        min={min}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={errorId}
+        className={cn(
+          "w-full rounded-sm border bg-surface px-3 py-2.5 text-body-md text-on-surface tabular-nums",
+          "placeholder:text-on-surface-variant focus:outline-none focus:ring-2",
+          "transition-colors duration-150 ease-state-change",
+          error
+            ? "border-danger focus:border-danger focus:ring-danger/20"
+            : "border-border focus:border-accent focus:ring-accent/20",
+          inputClassName,
+        )}
+        {...rest}
+      />
+      {error && (
+        <p id={errorId} className="text-body-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
