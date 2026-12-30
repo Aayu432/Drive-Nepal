@@ -3,19 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/InputField";
 import { cn } from "../../lib/cn";
-
-function toDateInput(date) {
-  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0, 10);
-}
-
-function defaultDates() {
-  const pickup = new Date();
-  pickup.setDate(pickup.getDate() + 6);
-  const back = new Date();
-  back.setDate(back.getDate() + 9);
-  return { pickup: toDateInput(pickup), back: toDateInput(back) };
-}
+import { defaultRentalDates } from "../../lib/dates";
 
 /**
  * Location + date/time search form shared by the homepage hero and the vehicle
@@ -36,7 +24,7 @@ export default function VehicleSearchForm({
   className,
 }) {
   const navigate = useNavigate();
-  const fallback = defaultDates();
+  const fallback = defaultRentalDates();
 
   const [location, setLocation] = useState(defaultValues.location ?? "Kathmandu");
   const [pickupDate, setPickupDate] = useState(defaultValues.pickupDate ?? fallback.pickup);

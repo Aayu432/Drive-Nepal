@@ -166,7 +166,13 @@ function BookingPanel({ vehicle }) {
       </dl>
 
       <div className="flex flex-col gap-gutter-sm">
-        <Button to="/login" variant="accent" size="lg" icon="event_available" className="w-full">
+        <Button
+          to={`/vehicles/${vehicle.id}/book`}
+          variant="accent"
+          size="lg"
+          icon="event_available"
+          className="w-full"
+        >
           Request Booking
         </Button>
         <Button to="/vehicles" variant="secondary" size="lg" className="w-full">
@@ -222,7 +228,7 @@ function RelatedVehicles({ vehicle }) {
 }
 
 /** Compact booking action pinned to the bottom of the viewport on mobile. */
-function MobileBookingBar() {
+function MobileBookingBar({ vehicleId }) {
   return (
     <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface shadow-overlay px-gutter-md pt-gutter-md pb-[calc(1rem_+_env(safe-area-inset-bottom))]">
       <div className="flex items-center justify-between gap-gutter-md">
@@ -230,7 +236,7 @@ function MobileBookingBar() {
           <span className="text-label-sm text-on-surface-variant">Daily rate</span>
           <span className="font-price text-price-lg text-on-surface tabular-nums">Rate via API</span>
         </div>
-        <Button to="/login" variant="accent" icon="event_available">
+        <Button to={`/vehicles/${vehicleId}/book`} variant="accent" icon="event_available">
           Request Booking
         </Button>
       </div>
@@ -357,7 +363,7 @@ export default function VehicleDetailPage() {
         </Container>
       </section>
 
-      <MobileBookingBar />
+      <MobileBookingBar vehicleId={vehicle.id} />
     </>
   );
 }

@@ -51,6 +51,16 @@ export const SORT_OPTIONS = [
   { id: "seats", label: "Seating: high to low" },
 ];
 
+/**
+ * Display label for a vehicle's category, reusing the discovery filter wording
+ * (e.g. "SUV / 4WD") so the same fleet is described the same way everywhere.
+ */
+export function categoryLabel(vehicle) {
+  const group = FILTER_GROUPS.find((item) => item.param === "category");
+  const option = group.options.find((item) => item.match(vehicle));
+  return option ? option.label : vehicle.category;
+}
+
 /** Reads the selected ids for every filter group out of the URL. */
 export function readFilters(searchParams) {
   const selected = {};
