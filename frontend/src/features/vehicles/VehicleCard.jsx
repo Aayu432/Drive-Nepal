@@ -57,7 +57,7 @@ export default function VehicleCard({ vehicle }) {
           <span className="font-price text-price-lg text-on-surface tabular-nums">Rate via API</span>
           {" / day"}
         </span>
-        <Button href={vehicle.href} size="sm">
+        <Button to={vehicle.href} size="sm">
           View Details
         </Button>
       </footer>

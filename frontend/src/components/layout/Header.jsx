@@ -1,15 +1,27 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { cn } from "../../lib/cn";
 import Icon from "../ui/Icon";
 import Button from "../ui/Button";
 import { siteConfig } from "../../app/config/site";
 
-function NavLink({ item, active, onNavigate, className }) {
-  const isActive = item.href === active;
+/**
+ * Navigation entry rendered as a router link. Active state is derived from the
+ * current URL so it stays correct after client-side navigation — a path with a
+ * hash only matches when that hash is the current one.
+ */
+function NavLink({ item, onNavigate, className }) {
+  const { pathname, hash } = useLocation();
+  const [targetPath, targetHash] = item.to.split("#");
+  const path = targetPath || "/";
+
+  const isActive = targetHash
+    ? pathname === path && hash === `#${targetHash}`
+    : pathname === path && hash === "";
 
   return (
-    <a
-      href={item.href}
+    <Link
+      to={item.to}
       onClick={onNavigate}
       aria-current={isActive ? "page" : undefined}
       className={cn(
@@ -21,60 +33,64 @@ function NavLink({ item, active, onNavigate, className }) {
       )}
     >
       {item.label}
-    </a>
+    </Link>
   );
 }
 
 /**
  * Sticky site header. Collapses into a disclosure panel below the `lg` breakpoint.
- * @param {object} props
- * @param {string} [props.activeHref] Marks the current page in the navigation.
+ * Rendered once by `PublicLayout` so it never remounts during navigation.
  */
-export default function Header({ activeHref = "/" }) {
+export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { brand, navigation } = siteConfig;
 
   return (
-    <header className="sticky top-0 z-40 bg-surface border-b border-border">
+    <header className="sticky top-0 z-40 bg-primary-950 lg:bg-surface border-b border-primary-900 lg:border-border">
       <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-18 flex items-center justify-between gap-gutter-lg">
-        <a
-          href="/"
+        <Link
+          to="/"
           className="inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span className="w-8 h-8 rounded bg-primary-950 text-on-primary flex items-center justify-center">
+          <span className="w-8 h-8 rounded bg-surface text-primary-950 lg:bg-primary-950 lg:text-on-primary flex items-center justify-center">
             <Icon name="directions_car" className="text-title-md" />
           </span>
-          <span className="font-headline text-headline-md text-primary-950 tracking-tight">
+          <span className="font-headline text-headline-md text-on-primary lg:text-primary-950 tracking-tight">
             {brand.name}
           </span>
-        </a>
+        </Link>
 
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-gutter-lg">
           {navigation.map((item) => (
-            <NavLink key={item.href} item={item} active={activeHref} className="py-1" />
+            <NavLink key={item.to} item={item} className="py-1" />
           ))}
         </nav>
 
         <div className="hidden lg:flex items-center gap-gutter-md">
-          <a
-            href="/login"
+          <Link
+            to="/login"
             className="text-label-lg text-on-surface hover:text-primary px-3 py-2 rounded transition-colors duration-150 ease-state-change"
           >
             Login
-          </a>
-          <Button href="/vehicles">Find a Vehicle</Button>
+          </Link>
+          <Button to="/vehicles">Find a Vehicle</Button>
         </div>
 
-        <button
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMenuOpen((open) => !open)}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface hover:bg-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          <Icon name={menuOpen ? "close" : "menu"} className="text-headline-md" />
-        </button>
+        <div className="flex items-center gap-gutter-sm lg:hidden">
+          <Button to="/vehicles" variant="outline" size="sm">
+            Find a Vehicle
+          </Button>
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex items-center justify-center w-10 h-10 rounded text-on-primary hover:bg-primary-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <Icon name={menuOpen ? "close" : "menu"} className="text-headline-md" />
+          </button>
+        </div>
       </div>
 
       <div
@@ -87,16 +103,17 @@ export default function Header({ activeHref = "/" }) {
           className="max-w-7xl mx-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-md"
         >
           {navigation.map((item) => (
-            <NavLink key={item.href} item={item} active={activeHref} onNavigate={() => setMenuOpen(false)} />
+            <NavLink key={item.to} item={item} onNavigate={() => setMenuOpen(false)} />
           ))}
           <div className="flex flex-col gap-gutter-sm pt-gutter-md mt-gutter-xs border-t border-border">
-            <a
-              href="/login"
+            <Link
+              to="/login"
+              onClick={() => setMenuOpen(false)}
               className="text-label-lg text-on-surface hover:text-primary py-2"
             >
               Login
-            </a>
-            <Button href="/vehicles" className="w-full">
+            </Link>
+            <Button to="/vehicles" className="w-full" onClick={() => setMenuOpen(false)}>
               Find a Vehicle
             </Button>
           </div>

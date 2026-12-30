@@ -1,18 +1,20 @@
+import { Outlet } from "react-router-dom";
 import Header from "../../components/layout/Header";
 import Footer from "../../components/layout/Footer";
+import ScrollToTop from "../../components/ScrollToTop";
 
 /**
- * Public-facing shell: sticky header, page content and the site footer.
- * @param {object} props
- * @param {React.ReactNode} props.children Page content rendered inside `<main>`.
- * @param {string} [props.activeHref] Marks the current page in the navigation.
+ * Public-facing shell. Renders the header, the matched route and the footer.
+ * Because it is a layout route, the header and footer mount once and stay put
+ * while only the `<Outlet />` (the page component) swaps on navigation.
  */
-export default function PublicLayout({ children, activeHref = "/" }) {
+export default function PublicLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-on-background">
-      <Header activeHref={activeHref} />
+      <ScrollToTop />
+      <Header />
       <main id="main-content" className="flex-1">
-        {children}
+        <Outlet />
       </main>
       <Footer />
     </div>

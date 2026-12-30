@@ -11,7 +11,7 @@ import { cn } from "../../lib/cn";
 
 function FleetStatePreview({ state, onChange }) {
   return (
-    <div className="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Fleet API state preview">
+    <div className="hidden lg:flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Fleet API state preview">
       {fleetStates.map((option) => {
         const active = option.id === state;
         return (
@@ -56,7 +56,7 @@ function EmptyState() {
       <p className="text-body-md text-on-surface-variant max-w-md">
         Try adjusting your pickup or return dates to check availability across the DriveNP fleet.
       </p>
-      <Button href="/vehicles">Browse Full Fleet</Button>
+      <Button to="/vehicles">Browse Full Fleet</Button>
     </div>
   );
 }
@@ -127,7 +127,7 @@ export default function FeaturedVehiclesSection() {
         {fleetState === "error" && <ErrorState onRetry={() => setFleetState("ready")} />}
 
         <div className="mt-gutter-xl flex justify-center">
-          <Button variant="secondary" size="lg" href="/vehicles" icon="arrow_forward" iconPosition="right">
+          <Button variant="secondary" size="lg" to="/vehicles" icon="arrow_forward" iconPosition="right" className="w-full sm:w-auto">
             View All Vehicles
           </Button>
         </div>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { siteConfig } from "../../app/config/site";
 
 function FooterList({ title, links }) {
@@ -6,10 +7,10 @@ function FooterList({ title, links }) {
       <h3 className="text-label-lg text-on-primary">{title}</h3>
       <ul className="flex flex-col gap-gutter-xs text-body-sm text-primary-container">
         {links.map((link) => (
-          <li key={link.href}>
-            <a href={link.href} className="hover:text-on-primary transition-colors duration-150">
+          <li key={link.to}>
+            <Link to={link.to} className="hover:text-on-primary transition-colors duration-150">
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -22,8 +23,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-primary-950 text-on-primary border-t border-primary-900">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
-        <div className="flex flex-col gap-gutter-sm sm:col-span-2 lg:col-span-4">
+      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section-sm grid grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
+        <div className="flex flex-col gap-gutter-sm col-span-2 lg:col-span-4">
           <span className="font-headline text-headline-md text-on-primary">{brand.name}</span>
           <p className="text-body-sm text-primary-container max-w-xs">{brand.description}</p>
         </div>
@@ -34,26 +35,26 @@ export default function Footer() {
           <h3 className="text-label-lg text-on-primary">Policies</h3>
           <ul className="flex flex-col gap-gutter-xs text-body-sm text-primary-container">
             {footer.policies.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="hover:text-on-primary transition-colors duration-150">
+              <li key={link.to}>
+                <Link to={link.to} className="hover:text-on-primary transition-colors duration-150">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="flex flex-col gap-gutter-sm lg:col-span-3">
+        <div className="flex flex-col gap-gutter-sm col-span-2 lg:col-span-3">
           <h3 className="text-label-lg text-on-primary">Support</h3>
           <p className="text-body-sm text-primary-container">
             Questions about a booking? Reach our team through the{" "}
-            <a href="/contact" className="underline hover:text-on-primary">
+            <Link to="/contact" className="underline hover:text-on-primary">
               Contact page
-            </a>{" "}
+            </Link>{" "}
             or browse the{" "}
-            <a href="/faq" className="underline hover:text-on-primary">
+            <Link to="/faq" className="underline hover:text-on-primary">
               FAQ
-            </a>
+            </Link>
             .
           </p>
         </div>

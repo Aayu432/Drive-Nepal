@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Container from "../../components/ui/Container";
 import SectionHeading from "../../components/ui/SectionHeading";
 import Card from "../../components/ui/Card";
@@ -21,7 +22,7 @@ export default function UseCasesSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
           {useCases.map((useCase, index) => (
             <Reveal key={useCase.id} delay={index * 60} className="h-full">
-              <Card as="a" variant="interactive" href={useCase.href} className="h-full">
+              <Card as={Link} variant="interactive" to={useCase.href} className="h-full">
                 <img
                   src={useCase.image.src}
                   alt={useCase.image.alt}

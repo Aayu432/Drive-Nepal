@@ -14,7 +14,7 @@ export default function FinalCtaSection() {
           >
             {finalCta.title}
           </h2>
-          <Button variant="accent" size="xl" href={finalCta.ctaHref}>
+          <Button variant="accent" size="xl" to={finalCta.ctaHref}>
             {finalCta.ctaLabel}
           </Button>
         </Reveal>

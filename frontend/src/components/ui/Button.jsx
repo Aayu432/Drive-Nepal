@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { cn } from "../../lib/cn";
 import Icon from "./Icon";
 
@@ -11,6 +12,9 @@ const VARIANTS = {
   accent: "bg-accent text-on-accent hover:bg-primary-700 focus-visible:ring-accent-container",
   secondary:
     "bg-surface text-on-surface border border-border hover:bg-surface-container-low focus-visible:ring-accent",
+  /** Outlined button for use on dark surfaces (e.g. the mobile header). */
+  outline:
+    "bg-transparent text-on-primary border border-primary-700 hover:bg-primary-900 focus-visible:ring-accent-container",
   ghost: "bg-transparent text-on-surface hover:bg-surface-container-low focus-visible:ring-accent",
   danger: "bg-danger text-on-danger hover:bg-on-danger-container focus-visible:ring-danger",
 };
@@ -23,18 +27,23 @@ const SIZES = {
 };
 
 /**
- * DriveNP button. Renders an anchor when `href` is provided, otherwise a button.
+ * DriveNP button. Renders a router link when `to` (or `href`) is provided, so
+ * navigation stays client-side and never reloads the document; otherwise a
+ * native button.
  * @param {object} props
- * @param {"primary"|"accent"|"secondary"|"ghost"|"danger"} [props.variant]
+ * @param {"primary"|"accent"|"secondary"|"outline"|"ghost"|"danger"} [props.variant]
  * @param {"sm"|"md"|"lg"|"xl"} [props.size]
  * @param {string} [props.icon] Material Symbol name rendered alongside the label.
  * @param {"left"|"right"} [props.iconPosition]
+ * @param {string} [props.to] Target route — renders a react-router `Link`.
+ * @param {string} [props.href] Alias for `to` — renders a react-router `Link`.
  */
 export default function Button({
   variant = "primary",
   size = "md",
   icon,
   iconPosition = "left",
+  to,
   href,
   type = "button",
   className,
@@ -51,11 +60,11 @@ export default function Button({
     </>
   );
 
-  if (href) {
+  if (to || href) {
     return (
-      <a href={href} className={classes} {...rest}>
+      <Link to={to ?? href} className={classes} {...rest}>
         {content}
-      </a>
+      </Link>
     );
   }
 

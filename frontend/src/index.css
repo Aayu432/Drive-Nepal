@@ -160,6 +160,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps hash-anchor targets clear of the sticky header. */
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 

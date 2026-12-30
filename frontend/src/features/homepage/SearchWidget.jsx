@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Container from "../../components/ui/Container";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/InputField";
@@ -18,10 +19,12 @@ function defaultDates() {
 }
 
 /**
- * Vehicle search widget. Validates the date range locally and explains problems
- * inline instead of silently clearing the form.
+ * Vehicle search widget. Validates the date range locally, explains problems
+ * inline, and on success routes to the fleet page with the search encoded in
+ * the URL — a client-side transition that never reloads the document.
  */
 export default function SearchWidget() {
+  const navigate = useNavigate();
   const [dates] = useState(defaultDates);
   const [location, setLocation] = useState("Kathmandu");
   const [pickupDate, setPickupDate] = useState(dates.pickup);
@@ -55,10 +58,12 @@ export default function SearchWidget() {
       return;
     }
 
-    setFeedback({
-      tone: "accent",
-      message: `Checking DriveNP fleet availability from ${pickupDate} to ${returnDate}…`,
+    const params = new URLSearchParams({
+      location: location.trim(),
+      pickup: pickupDate,
+      return: returnDate,
     });
+    navigate(`/vehicles?${params.toString()}`);
   }
 
   return (
@@ -69,8 +74,11 @@ export default function SearchWidget() {
           noValidate
           className="bg-surface border border-border rounded-md p-gutter-md md:p-gutter-lg shadow-overlay"
         >
+          <h2 className="font-headline text-headline-md text-on-surface mb-gutter-md">
+            Check Availability
+          </h2>
           <div className="flex flex-col lg:flex-row lg:items-end gap-gutter-md">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md flex-1">
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-gutter-md flex-1">
               <InputField
                 id="search-location"
                 label="Pickup Location"
@@ -78,7 +86,7 @@ export default function SearchWidget() {
                 onChange={(event) => setLocation(event.target.value)}
                 placeholder="City or pickup hub"
                 error={errors.location}
-                className="sm:col-span-2 lg:col-span-1"
+                className="col-span-2 lg:col-span-1"
               />
               <InputField
                 id="pickup-date"

@@ -1,12 +1,8 @@
-import PublicLayout from "./layouts/public/PublicLayout";
-import HomePage from "./features/homepage/HomePage";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./app/router";
 
 function App() {
-  return (
-    <PublicLayout activeHref="/">
-      <HomePage />
-    </PublicLayout>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

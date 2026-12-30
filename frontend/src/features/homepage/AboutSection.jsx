@@ -34,7 +34,7 @@ export default function AboutSection() {
             {aboutContent.paragraphs[1]}
           </p>
           <div className="pt-gutter-sm">
-            <Button variant="secondary" size="lg" href={aboutContent.ctaHref}>
+            <Button variant="secondary" size="lg" to={aboutContent.ctaHref}>
               {aboutContent.ctaLabel}
             </Button>
           </div>

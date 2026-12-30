@@ -21,10 +21,10 @@ export default function HeroSection() {
             {heroContent.description}
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-md pt-gutter-sm">
-            <Button variant="accent" size="lg" href="/vehicles">
+            <Button variant="accent" size="lg" to="/vehicles" className="w-full sm:w-auto">
               Explore Vehicles
             </Button>
-            <Button variant="secondary" size="lg" href="#how-it-works">
+            <Button variant="secondary" size="lg" to="/#how-it-works" className="w-full sm:w-auto">
               How It Works
             </Button>
           </div>
