@@ -1,10 +1,15 @@
 import { createBrowserRouter } from "react-router-dom";
 import PublicLayout from "../layouts/public/PublicLayout";
 import BookingLayout from "../layouts/booking/BookingLayout";
+import BookingStatusLayout from "../layouts/booking/BookingStatusLayout";
+import AccountLayout from "../layouts/account/AccountLayout";
 import HomePage from "../pages/HomePage";
 import VehiclesPage from "../pages/VehiclesPage";
 import VehicleDetailPage from "../pages/VehicleDetailPage";
 import BookingReviewPage from "../pages/BookingReviewPage";
+import BookingStatusPage from "../pages/BookingStatusPage";
+import MyBookingsPage from "../pages/MyBookingsPage";
+import ProfilePage from "../pages/ProfilePage";
 import AboutPage from "../pages/AboutPage";
 import ContactPage from "../pages/ContactPage";
 import LoginPage from "../pages/LoginPage";
@@ -19,16 +24,31 @@ import NotFoundPage from "../pages/NotFoundPage";
  * mounted once and stay mounted, so navigating between pages only swaps the
  * matched page component inside its `<Outlet />` — no full document reload.
  *
- * The booking flow runs under `BookingLayout` instead, which drops the public
- * navigation so a booking step is the only thing on screen. It is registered
- * before the public shell because `vehicles/:slug/book` must not match the
- * public `vehicles/:slug` route.
+ * The booking flow and the booking status hand-off run under their own focused
+ * shells, which drop the public navigation so the step is the only thing on
+ * screen. They are registered before the public shell because `vehicles/:slug/book`
+ * and `bookings/:ref` must not fall through to the public `*` catch-all.
+ *
+ * The account area is a pathless layout route, so each of its children keeps a
+ * root-level path while sharing the authenticated header and footer.
  */
 export const router = createBrowserRouter([
   {
     path: "/vehicles/:slug/book",
-    element: <BookingLayout title="Booking Review" />,
+    element: <BookingLayout />,
     children: [{ index: true, element: <BookingReviewPage /> }],
+  },
+  {
+    path: "/bookings/:ref",
+    element: <BookingStatusLayout />,
+    children: [{ index: true, element: <BookingStatusPage /> }],
+  },
+  {
+    element: <AccountLayout />,
+    children: [
+      { path: "bookings", element: <MyBookingsPage /> },
+      { path: "profile", element: <ProfilePage /> },
+    ],
   },
   {
     path: "/",

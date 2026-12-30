@@ -10,6 +10,8 @@ const BASE =
 const VARIANTS = {
   primary: "bg-primary text-on-primary hover:bg-primary-950 focus-visible:ring-accent",
   accent: "bg-accent text-on-accent hover:bg-primary-700 focus-visible:ring-accent-container",
+  /** Reserved for the eSewa hand-off, which is branded green rather than teal. */
+  success: "bg-success text-on-success hover:bg-on-success-container focus-visible:ring-success",
   secondary:
     "bg-surface text-on-surface border border-border hover:bg-surface-container-low focus-visible:ring-accent",
   /** Outlined button for use on dark surfaces (e.g. the mobile header). */
