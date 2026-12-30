@@ -100,10 +100,10 @@ export default function LoginPage() {
 
             <p className="mt-gutter-lg text-body-sm text-on-surface-variant">
               Don&apos;t have an account?{" "}
-              <Link to="/contact" className="text-accent hover:text-primary underline">
-                Contact DriveNP
-              </Link>{" "}
-              to register as a customer.
+              <Link to="/register" className="text-accent hover:text-primary underline">
+                Create one
+              </Link>
+              .
             </p>
           </Card>
         </div>

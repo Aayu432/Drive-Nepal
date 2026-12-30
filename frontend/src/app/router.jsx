@@ -13,6 +13,7 @@ import ProfilePage from "../pages/ProfilePage";
 import AboutPage from "../pages/AboutPage";
 import ContactPage from "../pages/ContactPage";
 import LoginPage from "../pages/LoginPage";
+import RegisterPage from "../pages/RegisterPage";
 import FaqPage from "../pages/FaqPage";
 import PolicyPage from "../pages/PolicyPage";
 import NotFoundPage from "../pages/NotFoundPage";
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
       { path: "about", element: <AboutPage /> },
       { path: "contact", element: <ContactPage /> },
       { path: "login", element: <LoginPage /> },
+      { path: "register", element: <RegisterPage /> },
       { path: "faq", element: <FaqPage /> },
       { path: "rental-policy", element: <PolicyPage /> },
       { path: "cancellation-policy", element: <PolicyPage /> },
