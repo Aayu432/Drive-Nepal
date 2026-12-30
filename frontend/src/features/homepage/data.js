@@ -204,11 +204,3 @@ export const finalCta = {
   ctaLabel: "Explore Vehicles",
   ctaHref: "/vehicles",
 };
-
-/** Stable keys for the fleet API state preview (loading / empty / error handling). */
-export const fleetStates = [
-  { id: "ready", label: "Published Fleet" },
-  { id: "loading", label: "Loading" },
-  { id: "empty", label: "Empty" },
-  { id: "error", label: "API Error" },
-];
