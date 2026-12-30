@@ -225,6 +225,40 @@
       transform: translateY(-3px);
     }
   }
+
+  /* Chatbot: typing indicator dots + message entrance. Both are transform/opacity
+     only, and the reduced-motion block below collapses them to a static state. */
+  .chatbot-dot {
+    animation: chatbot-dot 1.2s var(--ease-state-change) infinite;
+  }
+
+  @keyframes chatbot-dot {
+    0%,
+    60%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+
+  .chatbot-message {
+    animation: chatbot-message 220ms var(--ease-hero-reveal) both;
+  }
+
+  @keyframes chatbot-message {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
